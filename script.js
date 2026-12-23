@@ -2903,14 +2903,16 @@ const metalOxygenIgnitionData = {
             this.y += this.vy;
             this.life -= this.decay;
 
-            // Branching star physics for Fe
-            if (this.sparkType === 'branching_stars' && !this.branched && this.life < 0.55 && Math.random() < 0.15) {
+            // Branching star physics for Fe (single-generation only — prevents exponential spark fork bomb)
+            if (this.sparkType === 'branching_stars' && !this.branched && this.life < 0.55 && Math.random() < 0.15 && particles.length < 400) {
                 this.branched = true;
                 for (let b = 0; b < 3; b++) {
                     const child = new RedoxSpark(this.x, this.y, REDUCERS['Fe'], 40, false);
                     child.life = 0.4;
                     child.decay = 0.04;
                     child.size = 1.2;
+                    child.branched = true;
+                    child.sparkType = 'standard';
                     particles.push(child);
                 }
             }
