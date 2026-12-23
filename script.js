@@ -148,7 +148,7 @@ molChips.forEach(chip => {
 });
 
 // ====================================================
-// 2. Interactive Periodic Table Element Quick-Inspector (All 83 Sandbox Elements + Fr)
+// 2. Interactive Periodic Table Element Quick-Inspector (All 118 Elements)
 // ====================================================
 const ptableData = [
     { num: 1, sym: 'H', name: 'Hydrogen', mass: '1.008 u', cat: 'nonmetal', phase: 'Gas', en: '2.20', conf: '1s¹', flame: 'Pale Blue Flame', flameType: 'flame', desc: 'Lightest element in the universe. Highly combustible diatomic gas yielding clean water vapor when burned.', role: 'Universal proton donor & primary building block of organic molecules' },
@@ -234,7 +234,41 @@ const ptableData = [
     { num: 81, sym: 'Tl', name: 'Thallium', mass: '204.38 u', cat: 'post-transition', phase: 'Solid', en: '1.62', conf: '[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p¹', flame: 'Pure Emerald Green', flameType: 'flame', desc: 'Soft toxic metal named from Greek thallos (green twig) for the vivid green line in its flame spectrum.', role: 'Infrared optical materials and medical myocardial perfusion imaging' },
     { num: 82, sym: 'Pb', name: 'Lead', mass: '207.2 u', cat: 'post-transition', phase: 'Solid', en: '2.33', conf: '[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p²', flame: 'Faint Blue-White', flameType: 'flame', desc: 'Dense malleable metal that marks the terminus of natural radioactive decay chains.', role: 'Lead-acid vehicle batteries and high-energy radiation X-ray shielding' },
     { num: 83, sym: 'Bi', name: 'Bismuth', mass: '208.98 u', cat: 'post-transition', phase: 'Solid', en: '2.02', conf: '[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p³', flame: 'Azure Blue', flameType: 'flame', desc: 'Heaviest stable sandbox element. Burns with an iridescent azure blue flame into yellow Bi₂O₃.', role: 'Pepto-Bismol subsalicylate pharmaceuticals and non-toxic lead substitutes' },
-    { num: 87, sym: 'Fr', name: 'Francium', mass: '223 u', cat: 'alkali', phase: 'Solid / Molten', en: '0.70', conf: '[Rn] 7s¹', flame: 'Intense Ionizing Green / Radiative', flameType: 'flame', desc: 'Extremely radioactive alkali metal; highest theoretical alkali detonation yield.', role: 'Maximum alkali blast detonation yield & nuclear ionization shockwave physics' }
+    { num: 84, sym: 'Po', name: 'Polonium', mass: '(209) u', cat: 'post-transition', phase: 'Solid', en: '2.00', conf: '[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁴', flame: 'None (Intense Alpha Decay)', flameType: 'glow', desc: 'Rare, intensely radioactive chalcogen discovered by Marie and Pierre Curie in 1898. Emits alpha particles that warm the metal.', role: 'Spacecraft RTG heat sources and industrial static eliminators' },
+    { num: 85, sym: 'At', name: 'Astatine', mass: '(210) u', cat: 'halogen', phase: 'Solid', en: '2.20', conf: '[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁵', flame: 'None (Radioactive)', flameType: 'glow', desc: 'Rarest naturally occurring element in Earth crust. All isotopes decay within hours; predicted to be dark metallic.', role: 'Targeted alpha-particle cancer radiotherapy (At-211)' },
+    { num: 86, sym: 'Rn', name: 'Radon', mass: '(222) u', cat: 'noble', phase: 'Gas', en: '2.20', conf: '[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁶', flame: 'Red-Orange (Discharge)', flameType: 'glow', desc: 'Dense, colorless, radioactive noble gas produced naturally from the decay chain of uranium and radium.', role: 'Radioactive decay monitoring and historical radiotherapy studies' },
+    { num: 87, sym: 'Fr', name: 'Francium', mass: '(223) u', cat: 'alkali', phase: 'Solid / Molten', en: '0.70', conf: '[Rn] 7s¹', flame: 'Intense Ionizing Green / Radiative', flameType: 'flame', desc: 'Extremely radioactive alkali metal; highest theoretical alkali detonation yield.', role: 'Maximum alkali blast detonation yield & nuclear ionization shockwave physics' },
+    { num: 88, sym: 'Ra', name: 'Radium', mass: '(226) u', cat: 'alkaline', phase: 'Solid', en: '0.90', conf: '[Rn] 7s²', flame: 'Carmine Red', flameType: 'flame', desc: 'Silvery radioactive alkaline earth metal discovered by Marie Curie; glows faintly blue in air from radioluminescence.', role: 'Fundamental nuclear physics research and historical luminous paints' },
+    { num: 89, sym: 'Ac', name: 'Actinium', mass: '(227) u', cat: 'actinide', phase: 'Solid', en: '1.10', conf: '[Rn] 6d¹ 7s²', flame: 'Pale Blue (Radioluminescence)', flameType: 'glow', desc: 'Names the Actinide series of 5f elements. So intensely radioactive that it glows pale blue in the dark.', role: 'Targeted alpha therapy (Ac-225) and neutron source production' },
+    { num: 90, sym: 'Th', name: 'Thorium', mass: '232.04 u', cat: 'actinide', phase: 'Solid', en: '1.30', conf: '[Rn] 6d² 7s²', flame: 'Bright White Sparks', flameType: 'flame', desc: 'Weakly radioactive actinide far more abundant than uranium, capable of breeding fissile U-233 fuel.', role: 'Molten-salt thorium reactors and high-temperature gas lamp mantles' },
+    { num: 91, sym: 'Pa', name: 'Protactinium', mass: '231.04 u', cat: 'actinide', phase: 'Solid', en: '1.50', conf: '[Rn] 5f² 6d¹ 7s²', flame: 'None (Radioactive)', flameType: 'glow', desc: 'Dense, silvery-gray, highly radioactive actinide intermediate in the uranium-235 decay chain.', role: 'Radiometric dating of marine sediments and actinide chemistry studies' },
+    { num: 92, sym: 'U', name: 'Uranium', mass: '238.03 u', cat: 'actinide', phase: 'Solid', en: '1.38', conf: '[Rn] 5f³ 6d¹ 7s²', flame: 'Bright White-Yellow Sparks', flameType: 'flame', desc: 'Dense silvery actinide metal; U-235 is the only naturally occurring fissile isotope.', role: 'Nuclear fission power reactors and uranium glass fluorescence' },
+    { num: 93, sym: 'Np', name: 'Neptunium', mass: '(237) u', cat: 'actinide', phase: 'Solid', en: '1.36', conf: '[Rn] 5f⁴ 6d¹ 7s²', flame: 'None (Radioactive)', flameType: 'glow', desc: 'First synthetic transuranium element, named after Neptune as the element beyond uranium.', role: 'Precursor for Pu-238 production and neutron detection instruments' },
+    { num: 94, sym: 'Pu', name: 'Plutonium', mass: '(244) u', cat: 'actinide', phase: 'Solid', en: '1.28', conf: '[Rn] 5f⁶ 7s²', flame: 'Yellow-White (Pyrophoric)', flameType: 'flame', desc: 'Complex silvery actinide with six solid allotropes; Pu-238 generates continuous decay heat for decades.', role: 'Deep-space RTG batteries (Voyager, Perseverance) and MOX nuclear fuel' },
+    { num: 95, sym: 'Am', name: 'Americium', mass: '(243) u', cat: 'actinide', phase: 'Solid', en: '1.30', conf: '[Rn] 5f⁷ 7s²', flame: 'None (Radioactive)', flameType: 'glow', desc: 'Synthetic actinide that tarnishes slowly in air; Am-241 is a clean low-energy gamma and alpha emitter.', role: 'Ionization smoke detectors (Am-241) and industrial thickness gauges' },
+    { num: 96, sym: 'Cm', name: 'Curium', mass: '(247) u', cat: 'actinide', phase: 'Solid', en: '1.30', conf: '[Rn] 5f⁷ 6d¹ 7s²', flame: 'None (Red-Purple Glow)', flameType: 'glow', desc: 'Hard, silvery synthetic actinide named after Marie and Pierre Curie; Cm-244 powers planetary X-ray spectrometers.', role: 'Alpha particle X-ray spectrometers on Mars rovers' },
+    { num: 97, sym: 'Bk', name: 'Berkelium', mass: '(247) u', cat: 'actinide', phase: 'Solid', en: '1.30', conf: '[Rn] 5f⁹ 7s²', flame: 'None (Radioactive)', flameType: 'glow', desc: 'Synthetic transuranic metal produced in tiny milligram quantities at Berkeley; essential target for superheavy synthesis.', role: 'Target material for synthesizing tennessine (element 117)' },
+    { num: 98, sym: 'Cf', name: 'Californium', mass: '(251) u', cat: 'actinide', phase: 'Solid', en: '1.30', conf: '[Rn] 5f¹⁰ 7s²', flame: 'None (Intense Neutron Emitter)', flameType: 'glow', desc: 'Remarkable synthetic actinide whose Cf-252 isotope spontaneously emits 2.3 million neutrons per second per microgram.', role: 'Reactor startup neutron sources and neutron activation analysis' },
+    { num: 99, sym: 'Es', name: 'Einsteinium', mass: '(252) u', cat: 'actinide', phase: 'Solid', en: '1.30', conf: '[Rn] 5f¹¹ 7s²', flame: 'None (Blue Radioluminescence)', flameType: 'glow', desc: 'Soft, silvery synthetic actinide named after Albert Einstein; first discovered in thermonuclear test debris in 1952.', role: 'Extreme 5f actinide coordination and heavy-element synthesis research' },
+    { num: 100, sym: 'Fm', name: 'Fermium', mass: '(257) u', cat: 'actinide', phase: 'Solid', en: '1.30', conf: '[Rn] 5f¹² 7s²', flame: 'None (Radioactive)', flameType: 'glow', desc: 'Heaviest element that can be formed by neutron bombardment alone; named in honor of Enrico Fermi.', role: 'Pure nuclear physics research on spontaneous fission limits' },
+    { num: 101, sym: 'Md', name: 'Mendelevium', mass: '(258) u', cat: 'actinide', phase: 'Solid', en: '1.30', conf: '[Rn] 5f¹³ 7s²', flame: 'None (Radioactive)', flameType: 'glow', desc: 'Named after Dmitri Mendeleev, creator of the Periodic Table. Must be produced atom-by-atom via cyclotron.', role: 'Single-atom actinide redox chemistry (+2 / +3 oxidation states)' },
+    { num: 102, sym: 'No', name: 'Nobelium', mass: '(259) u', cat: 'actinide', phase: 'Solid', en: '1.30', conf: '[Rn] 5f¹⁴ 7s²', flame: 'None (Radioactive)', flameType: 'glow', desc: 'Synthetic actinide with a filled 5f¹⁴ shell, stabilizing the unusual +2 oxidation state in aqueous solution.', role: 'Superheavy element aqueous ion-exchange experiments' },
+    { num: 103, sym: 'Lr', name: 'Lawrencium', mass: '(266) u', cat: 'actinide', phase: 'Solid', en: '1.30', conf: '[Rn] 5f¹⁴ 7s² 7p¹', flame: 'None (Radioactive)', flameType: 'glow', desc: 'Final element of the Actinide series, where strong relativistic effects push its outer electron into the 7p orbital.', role: 'Testing relativistic quantum chemistry predictions' },
+    { num: 104, sym: 'Rf', name: 'Rutherfordium', mass: '(267) u', cat: 'transition', phase: 'Solid (Pred.)', en: '—', conf: '[Rn] 5f¹⁴ 6d² 7s²', flame: 'None (Synthetic)', flameType: 'glow', desc: 'First transactinide superheavy element, predicted to behave like a heavier homologue of hafnium (Group 4).', role: 'Gas-phase halide volatility studies of Group 4 superheavy atoms' },
+    { num: 105, sym: 'Db', name: 'Dubnium', mass: '(268) u', cat: 'transition', phase: 'Solid (Pred.)', en: '—', conf: '[Rn] 5f¹⁴ 6d³ 7s²', flame: 'None (Synthetic)', flameType: 'glow', desc: 'Short-lived superheavy Group 5 transition metal synthesized in particle accelerators at Dubna and Berkeley.', role: 'Testing periodic trends beyond uranium in Group 5' },
+    { num: 106, sym: 'Sg', name: 'Seaborgium', mass: '(269) u', cat: 'transition', phase: 'Solid (Pred.)', en: '—', conf: '[Rn] 5f¹⁴ 6d⁴ 7s²', flame: 'None (Synthetic)', flameType: 'glow', desc: 'Superheavy Group 6 element named after Glenn Seaborg; forms volatile hexacarbonyl Sg(CO)₆ like tungsten.', role: 'Relativistic organometallic chemistry (Sg(CO)₆ synthesis)' },
+    { num: 107, sym: 'Bh', name: 'Bohrium', mass: '(270) u', cat: 'transition', phase: 'Solid (Pred.)', en: '—', conf: '[Rn] 5f¹⁴ 6d⁵ 7s²', flame: 'None (Synthetic)', flameType: 'glow', desc: 'Superheavy Group 7 metal named after Niels Bohr; chemically analogous to rhenium in its +7 state.', role: 'Gas-phase oxychloride (BhO₃Cl) volatility research' },
+    { num: 108, sym: 'Hs', name: 'Hassium', mass: '(277) u', cat: 'transition', phase: 'Solid (Pred.)', en: '—', conf: '[Rn] 5f¹⁴ 6d⁶ 7s²', flame: 'None (Synthetic)', flameType: 'glow', desc: 'Superheavy Group 8 element predicted to be one of the densest solids possible; forms volatile HsO₄ like osmium.', role: 'Probing relativistic bonding in volatile tetroxides (HsO₄)' },
+    { num: 109, sym: 'Mt', name: 'Meitnerium', mass: '(278) u', cat: 'transition', phase: 'Solid (Pred.)', en: '—', conf: '[Rn] 5f¹⁴ 6d⁷ 7s²', flame: 'None (Synthetic)', flameType: 'glow', desc: 'Synthetic Group 9 superheavy element honoring physicist Lise Meitner, co-discoverer of nuclear fission.', role: 'Exploring nuclear shell stability near the island of stability' },
+    { num: 110, sym: 'Ds', name: 'Darmstadtium', mass: '(281) u', cat: 'transition', phase: 'Solid (Pred.)', en: '—', conf: '[Rn] 5f¹⁴ 6d⁸ 7s²', flame: 'None (Synthetic)', flameType: 'glow', desc: 'Extremely short-lived Group 10 superheavy metal predicted to resemble a very noble, dense platinum analogue.', role: 'High-energy heavy-ion fusion cross-section experiments' },
+    { num: 111, sym: 'Rg', name: 'Roentgenium', mass: '(282) u', cat: 'transition', phase: 'Solid (Pred.)', en: '—', conf: '[Rn] 5f¹⁴ 6d⁹ 7s²', flame: 'None (Synthetic)', flameType: 'glow', desc: 'Group 11 coinage-metal homologue named after Wilhelm Röntgen; predicted to be even nobler than gold.', role: 'Relativistic contraction studies of superheavy Group 11 atoms' },
+    { num: 112, sym: 'Cn', name: 'Copernicium', mass: '(285) u', cat: 'transition', phase: 'Gas / Liquid (Pred.)', en: '—', conf: '[Rn] 5f¹⁴ 6d¹⁰ 7s²', flame: 'None (Synthetic)', flameType: 'glow', desc: 'Group 12 superheavy element so strongly affected by relativity that it may be a volatile liquid or gas at room temperature.', role: 'Adsorption chromatography on gold surfaces at cryogenic temps' },
+    { num: 113, sym: 'Nh', name: 'Nihonium', mass: '(286) u', cat: 'post-transition', phase: 'Solid (Pred.)', en: '—', conf: '[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹', flame: 'None (Synthetic)', flameType: 'glow', desc: 'First element discovered in Asia (RIKEN, Japan). Group 13 superheavy metal with strong spin-orbit splitting.', role: 'Ultra-heavy p-block reactivity and decay-chain spectroscopy' },
+    { num: 114, sym: 'Fl', name: 'Flerovium', mass: '(289) u', cat: 'post-transition', phase: 'Solid / Gas (Pred.)', en: '—', conf: '[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p²', flame: 'None (Synthetic)', flameType: 'glow', desc: 'Group 14 superheavy element sitting near the theoretical island of stability; unusually inert due to closed 7p₁/₂ subshell.', role: 'Testing nuclear magic number Z = 114 predictions' },
+    { num: 115, sym: 'Mc', name: 'Moscovium', mass: '(290) u', cat: 'post-transition', phase: 'Solid (Pred.)', en: '—', conf: '[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p³', flame: 'None (Synthetic)', flameType: 'glow', desc: 'Synthetic Group 15 element decaying in milliseconds via alpha emission through nihonium down to dubnium.', role: 'Superheavy pnictogen synthesis and decay chain verification' },
+    { num: 116, sym: 'Lv', name: 'Livermorium', mass: '(293) u', cat: 'post-transition', phase: 'Solid (Pred.)', en: '—', conf: '[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁴', flame: 'None (Synthetic)', flameType: 'glow', desc: 'Heavy Group 16 chalcogen synthesized by fusing calcium-48 ions with curium-248 targets.', role: 'Mapping superheavy alpha-decay energies near closed shells' },
+    { num: 117, sym: 'Ts', name: 'Tennessine', mass: '(294) u', cat: 'halogen', phase: 'Solid (Pred.)', en: '—', conf: '[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁵', flame: 'None (Synthetic)', flameType: 'glow', desc: 'Second heaviest known element; sits in Group 17 but relativistic effects predict metalloid-like rather than halogen behavior.', role: 'Probing relativistic breakdown of periodic halogen trends' },
+    { num: 118, sym: 'Og', name: 'Oganesson', mass: '(294) u', cat: 'noble', phase: 'Solid (Pred.)', en: '—', conf: '[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁶', flame: 'None (Synthetic)', flameType: 'glow', desc: 'Heaviest known element on the Periodic Table, named after Yuri Oganessian. Predicted to be a reactive semiconductor solid instead of a noble gas!', role: 'Boundary of nuclear existence and extreme relativistic electron shells' }
 ];
 
 const ptableGrid = document.getElementById('ptable-grid');
@@ -263,9 +297,12 @@ function getPeriodicPosition(num) {
     if (num >= 37 && num <= 54) return [5, num - 36];
     if (num === 55) return [6, 1];
     if (num === 56) return [6, 2];
-    if (num >= 57 && num <= 71) return [9, num - 53]; // Lanthanides row (cols 4–18)
+    if (num >= 57 && num <= 71) return [9, num - 53];   // Lanthanides row (cols 4–18)
     if (num >= 72 && num <= 86) return [6, num - 68];
     if (num === 87) return [7, 1];
+    if (num === 88) return [7, 2];
+    if (num >= 89 && num <= 103) return [10, num - 85]; // Actinides row (cols 4–18)
+    if (num >= 104 && num <= 118) return [7, num - 100];
     return null;
 }
 
@@ -273,7 +310,7 @@ function renderPeriodicGrid() {
     if (!ptableGrid) return;
     ptableGrid.innerHTML = '';
 
-    // Spacer gap between main table (rows 1–7) and Lanthanides (row 9)
+    // Spacer gap between main table (rows 1–7) and f-block rows (9–10)
     const gap = document.createElement('div');
     gap.className = 'ptable-gap';
     gap.style.gridRow = '8';
@@ -292,6 +329,19 @@ function renderPeriodicGrid() {
         <span class="tile-name">Lanthan.</span>
     `;
     ptableGrid.appendChild(laMarker);
+
+    // Subtle 89–103 Actinide series marker in Period 7, Group 3
+    const acMarker = document.createElement('div');
+    acMarker.className = 'element-tile ptable-placeholder';
+    acMarker.setAttribute('data-cat', 'actinide');
+    acMarker.style.gridRow = '7';
+    acMarker.style.gridColumn = '3';
+    acMarker.innerHTML = `
+        <span class="tile-atomic-num">89–103</span>
+        <span class="tile-symbol">An</span>
+        <span class="tile-name">Actinide</span>
+    `;
+    ptableGrid.appendChild(acMarker);
 
     ptableData.forEach((el, index) => {
         const pos = getPeriodicPosition(el.num);

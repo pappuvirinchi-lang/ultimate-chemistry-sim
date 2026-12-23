@@ -395,6 +395,7 @@ body {
 .legend-item.halogen .legend-dot { background: #d500f9; }
 .legend-item.noble .legend-dot { background: #76ff03; }
 .legend-item.lanthanide .legend-dot { background: #ff80ab; }
+.legend-item.actinide .legend-dot { background: #ff6e40; }
 
 .ptable-grid {
     display: grid;
@@ -506,6 +507,9 @@ body {
 
 .element-tile[data-cat="lanthanide"] { border-top: 3px solid #ff80ab; }
 .element-tile[data-cat="lanthanide"] .tile-symbol { color: #ff80ab; }
+
+.element-tile[data-cat="actinide"] { border-top: 3px solid #ff6e40; }
+.element-tile[data-cat="actinide"] .tile-symbol { color: #ff6e40; }
 .element-tile[data-cat="halogen"] .tile-symbol { color: #d500f9; }
 
 .element-tile[data-cat="noble"] { border-top: 3px solid #76ff03; }
