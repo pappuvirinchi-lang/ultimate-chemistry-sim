@@ -250,14 +250,58 @@ const hudFlame = document.getElementById('hud-flame');
 const hudDesc = document.getElementById('hud-desc');
 const hudRole = document.getElementById('hud-role');
 
+function getPeriodicPosition(num) {
+    if (num === 1) return [1, 1];
+    if (num === 2) return [1, 18];
+    if (num === 3) return [2, 1];
+    if (num === 4) return [2, 2];
+    if (num >= 5 && num <= 10) return [2, num + 8];
+    if (num === 11) return [3, 1];
+    if (num === 12) return [3, 2];
+    if (num >= 13 && num <= 18) return [3, num];
+    if (num >= 19 && num <= 36) return [4, num - 18];
+    if (num >= 37 && num <= 54) return [5, num - 36];
+    if (num === 55) return [6, 1];
+    if (num === 56) return [6, 2];
+    if (num >= 57 && num <= 71) return [9, num - 53]; // Lanthanides row (cols 4–18)
+    if (num >= 72 && num <= 86) return [6, num - 68];
+    if (num === 87) return [7, 1];
+    return null;
+}
+
 function renderPeriodicGrid() {
     if (!ptableGrid) return;
     ptableGrid.innerHTML = '';
 
+    // Spacer gap between main table (rows 1–7) and Lanthanides (row 9)
+    const gap = document.createElement('div');
+    gap.className = 'ptable-gap';
+    gap.style.gridRow = '8';
+    gap.style.gridColumn = '1 / span 18';
+    ptableGrid.appendChild(gap);
+
+    // Subtle 57–71 Lanthanide series marker in Period 6, Group 3
+    const laMarker = document.createElement('div');
+    laMarker.className = 'element-tile ptable-placeholder';
+    laMarker.setAttribute('data-cat', 'lanthanide');
+    laMarker.style.gridRow = '6';
+    laMarker.style.gridColumn = '3';
+    laMarker.innerHTML = `
+        <span class="tile-atomic-num">57–71</span>
+        <span class="tile-symbol">Ln</span>
+        <span class="tile-name">Lanthan.</span>
+    `;
+    ptableGrid.appendChild(laMarker);
+
     ptableData.forEach((el, index) => {
+        const pos = getPeriodicPosition(el.num);
         const tile = document.createElement('div');
         tile.className = `element-tile ${index === 0 ? 'active' : ''}`;
         tile.setAttribute('data-cat', el.cat);
+        if (pos) {
+            tile.style.gridRow = String(pos[0]);
+            tile.style.gridColumn = String(pos[1]);
+        }
         tile.innerHTML = `
             <span class="tile-atomic-num">${el.num}</span>
             <span class="tile-symbol">${el.sym}</span>

@@ -343,9 +343,9 @@ body {
 
 .periodic-inspector-wrapper {
     display: grid;
-    grid-template-columns: 1fr 340px;
-    gap: 2.5rem;
-    max-width: 1250px;
+    grid-template-columns: 1fr 330px;
+    gap: 2rem;
+    max-width: 1420px;
     margin: 0 auto;
     align-items: start;
     text-align: left;
@@ -398,14 +398,29 @@ body {
 
 .ptable-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
-    gap: 0.45rem;
-    max-height: 540px;
-    overflow-y: auto;
-    padding-right: 0.4rem;
+    grid-template-columns: repeat(18, minmax(40px, 1fr));
+    gap: 4px;
+    overflow-x: auto;
+    padding: 4px 2px 10px;
+}
+
+.ptable-gap {
+    height: 10px;
+}
+
+.ptable-placeholder {
+    opacity: 0.65;
+    cursor: default;
+    border-style: dashed;
+}
+
+.ptable-placeholder:hover {
+    transform: none;
+    box-shadow: none;
 }
 
 .ptable-grid::-webkit-scrollbar {
+    height: 6px;
     width: 6px;
 }
 
@@ -417,13 +432,14 @@ body {
 .element-tile {
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 8px;
-    padding: 0.45rem 0.2rem;
+    border-radius: 6px;
+    padding: 0.35rem 0.12rem;
     text-align: center;
     cursor: pointer;
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     user-select: none;
     position: relative;
+    min-width: 0;
 }
 
 .element-tile:hover {
@@ -441,21 +457,21 @@ body {
 }
 
 .tile-atomic-num {
-    font-size: 0.62rem;
+    font-size: 0.56rem;
     color: rgba(255, 255, 255, 0.5);
     display: block;
     line-height: 1;
 }
 
 .tile-symbol {
-    font-size: 1.1rem;
+    font-size: 0.95rem;
     font-weight: 800;
     margin: 2px 0;
     display: block;
 }
 
 .tile-name {
-    font-size: 0.58rem;
+    font-size: 0.48rem;
     color: var(--text-secondary);
     white-space: nowrap;
     overflow: hidden;
